@@ -1,0 +1,39 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.board{
+    margin-top:10%;
+    width: 28rem;
+    border: 2px black solid;
+    height: 28rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px 30px;
+}
+
+.hole{
+    width:15px;
+    height: 15px;
+    background-color: hsl(0, 20%, 70%);
+    margin-bottom: 30px;
+    margin-top: 30px;
+    
+}
+
+.peg{
+    width: 25px;
+    height: 25px;
+    background-color: rgb(77, 46, 9);
+    border:2px solid rgb(222, 199, 71);
+    
+}
+.middle{
+
+}
+
+
+
