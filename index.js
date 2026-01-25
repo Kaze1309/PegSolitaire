@@ -9,9 +9,13 @@ let pegBoard = [
 ];
 const holes = document.querySelectorAll(".hole");
 const board = document.getElementById("board");
-var pmoves = [];
-var hmoves = [];
-updateBoardState();
+var result = document.querySelector(".result");
+var tscore = document.querySelector(".t-score");
+var compliment = document.querySelector(".compliment");
+var pegrow,pegcol,hrow,hcol;
+var score = 0;
+
+
 function updateBoardState() {
   holes.forEach((hole) => {
     let row = parseInt(hole.dataset.row);
@@ -26,19 +30,18 @@ function updateBoardState() {
     }
   });
 }
-var pegrow,pegcol,hrow,hcol;
+
 function playGame() {
   board.addEventListener("click", function (event) {
     if (event.target.classList.contains("peg")) {
       pegrow = parseInt(event.target.dataset.row);
       pegcol = parseInt(event.target.dataset.col);
+      console.log(event.target.dataset.row)
     }
 
     if (event.target.classList.contains("hole")) {
       hrow = parseInt(event.target.dataset.row);
       hcol = parseInt(event.target.dataset.col);
-      console.log(pegrow, pegcol, hrow, hcol)
-      console.log("diffs", pegBoard[hrow][hcol-1],hcol - pegcol )
       //upmove
       if ((pegrow > 1 && pegcol > 1 && pegcol < 5) || (pegrow > 3 && (pegcol < 2 || pegcol > 4))){
         if (hcol == pegcol && pegrow - hrow == 2 && pegBoard[(hrow+pegrow)/2][hcol] == 1){
@@ -97,7 +100,7 @@ function validMovesRemaining() {
       }
     }
   }
-  return false;
+  endGame();
 }
 
 function makeMove(rowi, coli, rowd, cold) {
@@ -108,7 +111,29 @@ function makeMove(rowi, coli, rowd, cold) {
   pegBoard[midrow][midcol] = 0;
   pegBoard[rowd][cold] = 1;
   updateBoardState();
+  validMovesRemaining();  
 }
 
 
-
+function endGame(){
+  for(let i =0;i<7;i++){
+    for (let j=0;j<7;j++){
+      if(pegBoard[i][j]==1){
+        score +=1;
+      }
+    }
+  }
+  if(score == 1){
+    compliment.textContent = "You Won";
+  }
+  else if(score < 5){
+    compliment.textContent = "You Are Clever";
+  }
+  else{
+    compliment.textContent = "Nice Try";
+  }
+  
+  setTimeout(()=>{ tscore.textContent = `Your Score :${score}`; result.style.display = "block"},500);
+}
+updateBoardState();
+playGame();
